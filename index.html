@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice Aura - Responsive Navbar</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Custom styles for a premium feel */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fdf8f2;
+      /* A warm, creamy background */
+    }
+
+    .navbar {
+      /* A light, clean grey */
+      background-color: #f8f9fa;
+      font-family: 'Inter', sans-serif;
+      border-bottom: 1px solid #e5e7eb;
+      /* Add a subtle bottom border */
+    }
+
+    .logo-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Animation for the dropdown */
+    .dropdown-content {
+      transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    }
+
+    /* Animation for hamburger lines */
+    .hamburger-line {
+      transition: all 0.3s ease-in-out;
+    }
+
+    .hamburger.active .line-1 {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.active .line-2 {
+      opacity: 0;
+    }
+
+    .hamburger.active .line-3 {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Mobile menu slide-in animation */
+    .mobile-menu {
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .lgo {
+      height: 130px;
+    }
+
+
+
+
+
+
+    .carousel-slide {
+      transition: opacity 1s ease-in-out;
+      width: 100vw;
+    }
+
+    .carousel-slide.active {
+      animation: kenburns-top 5s ease-out both;
+    }
+
+    .crsl {
+      width: 80vw;
+    }
+
+    .abtus {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    img {
+      display: block;
+      max-width: 60%;
+    }
+
+
+
+
+
+
+
+
+
+
+
+    /* From Uiverse.io by Yaya12085 */
+    .card11 {
+      max-width: 300px;
+      border-radius: 0.5rem;
+      background-color: #fff;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      border: 1px solid transparent;
+    }
+
+    .card11 a {
+      text-decoration: none
+    }
+
+    .content11 {
+      padding: 1.1rem;
+    }
+
+    .image11 {
+      object-fit: cover;
+      width: 100%;
+      heig1t: 150px;
+      background-color: rgb(239, 205, 255);
+    }
+
+    .title11 {
+      color: #111827;
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+      font-weight: 600;
+    }
+
+    .desc11 {
+      margin-top: 0.5rem;
+      color: #6B7280;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    .action11 {
+      display: inline-flex;
+      margin-top: 1rem;
+      color: #ffffff;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      font-weight: 500;
+      align-items: center;
+      gap: 0.25rem;
+      background-color: #2563EB;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .action11 span {
+      transition: .3s ease;
+    }
+
+    .action11:hover span {
+      transform: translateX(4px);
+    }
+
+    .product-secn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+
+    .stack {
+      width: 55%;
+      max-width: 400px;
+      transition: 0.25s ease;
+
+      &:hover {
+        transform: rotate(5deg);
+
+        .card:before {
+          transform: translatey(-2%) rotate(-4deg);
+        }
+
+        .card:after {
+          transform: translatey(2%) rotate(4deg);
+        }
+      }
+    }
+
+    .card {
+      /* aspect-ratio: 3 / 2; */
+      border: 4px solid;
+      margin-right: 100px;
+      background-color: #fff;
+      position: relative;
+      transition: 0.15s ease;
+      cursor: pointer;
+      padding: 5% 5% 15% 5%;
+
+      &:before,
+      &:after {
+        content: "";
+        display: block;
+        position: absolute;
+        height: 80%;
+        width: 80%;
+        border: 4px solid;
+        background-color: #fff;
+        transform-origin: center center;
+        z-index: -1;
+        transition: 0.15s ease;
+        top: 0;
+        left: 0;
+      }
+
+      &:before {
+        transform: translatey(-2%) rotate(-6deg);
+      }
+
+      &:after {
+        transform: translatey(2%) rotate(6deg);
+      }
+    }
+
+    .image {
+      width: 100%;
+      border: 4px solid;
+      background-color: #eee;
+      aspect-ratio: 1 / 1;
+      position: relative;
+    }
+
+    .browser-warning {
+      margin-bottom: 4rem;
+    }
+
+    @supports (aspect-ratio: 1 / 1) {
+      .browser-warning {
+        display: none;
+      }
+    }
+
+    @keyframes kenburns-top {
+      0% {
+        transform: scale(1) translateY(0);
+        transform-origin: 50% 16%;
+      }
+
+      100% {
+        transform: scale(1.15) translateY(-15px);
+        transform-origin: top;
+      }
+    }
+
+
+
+    .reviews-secn{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+
+
+
+
+
+    .footer-animate .animate-item {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: var(--delay, 0s);
+        }
+
+        /* Initial state for animated items */
+        .animate-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+
+
+
+
+
+    @media (max-width: 768px) {
+      .carousel-slide {
+        transition: opacity 1s ease-in-out;
+        width: 70vw;
+      }
+
+      .carousel-slide.active {
+        animation: kenburns-top 5s ease-out both;
+      }
+
+      .crsl {
+        width: 50vw;
+      }
+
+      .abtus {
+        display: block;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .card {
+        margin-left: 65%;
+        height: 100px;
+        width: 100px;
+      }
+
+      .abtushd {
+        margin-top: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+  <!-- Navigation Bar -->
+  <nav class="navbar shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <div class="flex-shrink-0">
+          <a href="#" class="text-stone-800 text-3xl font-bold logo-font">
+            <img src="EMPEROR_MASALA__1_-removebg-preview.png" alt="EMPEROR SPICES" class="lgo">
+          </a>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-4">
+            <a href="#"
+              class="text-stone-700 hover:bg-gray-200 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Home</a>
+            <a href="#"
+              class="text-stone-700 hover:bg-gray-200 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">About
+              Us</a>
+
+            <!-- Dropdown Menu -->
+            <div class="relative">
+              <button id="desktop-catalog-button"
+                class="text-stone-700 hover:bg-gray-200 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium flex items-center transition-colors duration-300">
+                <span>Catalog</span>
+                <svg id="desktop-arrow" class="w-4 h-4 ml-1 transform transition-transform duration-300" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div id="desktop-dropdown-content"
+                class="dropdown-content absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-20 opacity-0 transform scale-95 invisible">
+                <a href="#"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-orange-100 hover:text-stone-800 transition-colors duration-200">Blends</a>
+                <a href="#"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-orange-100 hover:text-stone-800 transition-colors duration-200">Raw</a>
+              </div>
+            </div>
+
+            <a href="#"
+              class="text-stone-700 hover:bg-gray-200 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Contact
+              Us</a>
+          </div>
+        </div>
+
+        <!-- Hamburger Menu Button -->
+        <div class="-mr-2 flex md:hidden">
+          <button id="hamburger-button"
+            class="hamburger inline-flex items-center justify-center p-2 rounded-md text-stone-600 hover:text-stone-900 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 focus:ring-stone-500">
+            <span class="sr-only">Open main menu</span>
+            <div class="space-y-1.5">
+              <span class="hamburger-line line-1 block w-6 h-0.5 bg-stone-700"></span>
+              <span class="hamburger-line line-2 block w-6 h-0.5 bg-stone-700"></span>
+              <span class="hamburger-line line-3 block w-6 h-0.5 bg-stone-700"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+      class="mobile-menu md:hidden bg-white shadow-lg absolute w-full transform -translate-y-[150%]">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="#"
+          class="text-stone-700 hover:bg-gray-200 hover:text-stone-900 block px-3 py-2 rounded-md text-base font-medium">Home</a>
+        <a href="#"
+          class="text-stone-700 hover:bg-gray-200 hover:text-stone-900 block px-3 py-2 rounded-md text-base font-medium">About
+          Us</a>
+
+        <!-- Mobile Dropdown Section -->
+        <div>
+          <button id="mobile-catalog-button"
+            class="w-full text-left text-stone-700 hover:bg-gray-200 hover:text-stone-900 flex justify-between items-center px-3 py-2 rounded-md text-base font-medium">
+            <span>Catalog</span>
+            <svg id="mobile-arrow" class="w-5 h-5 transform transition-transform duration-300" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div id="mobile-dropdown" class="hidden pl-4 pt-2 space-y-1">
+            <a href="#"
+              class="text-stone-600 hover:bg-gray-200 hover:text-stone-900 block px-3 py-2 rounded-md text-sm font-medium">Blends</a>
+            <a href="#"
+              class="text-stone-600 hover:bg-gray-200 hover:text-stone-900 block px-3 py-2 rounded-md text-sm font-medium">Raw</a>
+          </div>
+        </div>
+
+        <a href="#"
+          class="text-stone-700 hover:bg-gray-200 hover:text-stone-900 block px-3 py-2 rounded-md text-base font-medium">Contact
+          Us</a>
+      </div>
+    </div>
+  </nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div class="w-full p-4 md:p-8">
+    <div class="w-[90%] mx-auto">
+
+      <!-- Carousel Container -->
+      <div id="carousel-container" class="relative w-full rounded-2xl shadow-2xl overflow-hidden h-[70vh]">
+        <!-- Slides Wrapper -->
+        <div id="carousel-wrapper" class="w-full h-full flex transition-transform duration-1000 ease-in-out">
+          <!-- Slide 1 -->
+          <div class="carousel-slide min-w-full h-full">
+            <img src="1288022.jpg" alt="Serene mountain landscape at sunrise" class="w-full h-full object-cover">
+          </div>
+          <!-- Slide 2 -->
+          <div class="carousel-slide min-w-full h-full">
+            <img src="1843976.jpg" alt="Vibrant coastal scene with colorful buildings"
+              class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h1 class="text-4xl font-bold text-center mb-6 text-stone-800 abtushd">About Us</h1>
+  <div class="abtus">
+    <p class="max-w-3xl mx-auto text-center text-stone-700 leading-relaxed px-4">
+      Welcome to Emperor Spices, where tradition meets quality in every grain. Our journey began with a passion for
+      authentic flavors and a commitment to bringing the finest spices to your kitchen. Sourced from the best farms
+      around the world, our spices are carefully selected and blended to enhance your culinary creations. Whether you're
+      a seasoned chef or a home cook, Emperor Spices promises to elevate your dishes with rich aromas and vibrant
+      tastes. Join us in celebrating the art of cooking with spices that inspire and delight.
+    </p>
+    <p class="browser-warning">
+    </p>
+    <div class="stack">
+      <div class="card">
+        <div class="image"><img src="EMPEROR_MASALA__1_-removebg-preview.png" alt="EMPEROR SPICES" class="abtlgo"></div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<br>
+<br>
+<br>
+
+  <h1 class="text-4xl font-bold text-center mb-6 text-stone-800 abtushd">Products:</h1>
+  <div class="product-secn">
+    <div class="card11">
+      <div class="image11"><img src="EMPEROR_MASALA__1_-removebg-preview.png" alt=""></div>
+      <div class="content11">
+        <a href="#">
+          <span class="title11">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+          </span>
+        </a>
+
+        <p class="desc11">
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae
+          dolores, possimus pariatur animi temporibus nesciunt praesentium
+        </p>
+
+        <a class="action11" href="#">
+          Find out more
+          <span aria-hidden="true">
+            →
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="card11">
+      <div class="image11"><img src="EMPEROR_MASALA__1_-removebg-preview.png" alt=""></div>
+      <div class="content11">
+        <a href="#">
+          <span class="title11">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+          </span>
+        </a>
+
+        <p class="desc11">
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae
+          dolores, possimus pariatur animi temporibus nesciunt praesentium
+        </p>
+
+        <a class="action11" href="#">
+          Find out more
+          <span aria-hidden="true">
+            →
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="card11">
+      <div class="image11"><img src="EMPEROR_MASALA__1_-removebg-preview.png" alt=""></div>
+      <div class="content11">
+        <a href="#">
+          <span class="title11">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+          </span>
+        </a>
+
+        <p class="desc11">
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae
+          dolores, possimus pariatur animi temporibus nesciunt praesentium
+        </p>
+
+        <a class="action11" href="#">
+          Find out more
+          <span aria-hidden="true">
+            →
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="card11">
+      <div class="image11"><img src="EMPEROR_MASALA__1_-removebg-preview.png" alt=""></div>
+      <div class="content11">
+        <a href="#">
+          <span class="title11">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+          </span>
+        </a>
+
+        <p class="desc11">
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae
+          dolores, possimus pariatur animi temporibus nesciunt praesentium
+        </p>
+
+        <a class="action11" href="#">
+          Find out more
+          <span aria-hidden="true">
+            →
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+<br>
+<br>
+<br>
+<br>
+  <h1 class="text-4xl font-bold text-center mb-6 text-stone-800 abtushd">Some reviews from our customers:</h1>
+
+
+  <div class="reviews-secn">
+    <div
+  class="max-w-sm border border-gray-300 rounded-lg shadow-lg bg-white p-6 space-y-4"
+>
+  <div class="flex items-center space-x-4">
+    <div
+      class="h-12 w-12 flex items-center justify-center bg-red-500 text-white text-lg font-semibold rounded-full"
+    >
+      DJ
+    </div>
+    <div>
+      <div class="text-gray-900 font-medium">Donald Jackman</div>
+      <div class="text-gray-600 text-sm">Content Creator</div>
+    </div>
+  </div>
+
+  <div class="flex text-red-500 text-xl">★★★★★</div>
+
+  <p class="text-gray-700">
+    I've been using Imagify for nearly two years, primarily for Instagram, and
+    it has been incredibly user-friendly, making my work much easier.
+  </p>
+
+  <div class="text-red-500 font-medium cursor-pointer hover:underline">
+    Read more
+  </div>
+</div>
+<div
+  class="max-w-sm border border-gray-300 rounded-lg shadow-lg bg-white p-6 space-y-4"
+>
+  <div class="flex items-center space-x-4">
+    <div
+      class="h-12 w-12 flex items-center justify-center bg-red-500 text-white text-lg font-semibold rounded-full"
+    >
+      DJ
+    </div>
+    <div>
+      <div class="text-gray-900 font-medium">Donald Jackman</div>
+      <div class="text-gray-600 text-sm">Content Creator</div>
+    </div>
+  </div>
+
+  <div class="flex text-red-500 text-xl">★★★★★</div>
+
+  <p class="text-gray-700">
+    I've been using Imagify for nearly two years, primarily for Instagram, and
+    it has been incredibly user-friendly, making my work much easier.
+  </p>
+
+  <div class="text-red-500 font-medium cursor-pointer hover:underline">
+    Read more
+  </div>
+</div>
+<div
+  class="max-w-sm border border-gray-300 rounded-lg shadow-lg bg-white p-6 space-y-4"
+>
+  <div class="flex items-center space-x-4">
+    <div
+      class="h-12 w-12 flex items-center justify-center bg-red-500 text-white text-lg font-semibold rounded-full"
+    >
+      DJ
+    </div>
+    <div>
+      <div class="text-gray-900 font-medium">Donald Jackman</div>
+      <div class="text-gray-600 text-sm">Content Creator</div>
+    </div>
+  </div>
+
+  <div class="flex text-red-500 text-xl">★★★★★</div>
+
+  <p class="text-gray-700">
+    I've been using Imagify for nearly two years, primarily for Instagram, and
+    it has been incredibly user-friendly, making my work much easier.
+  </p>
+
+  <div class="text-red-500 font-medium cursor-pointer hover:underline">
+    Read more
+  </div>
+</div>
+
+  </div>
+
+
+
+
+
+
+
+   <footer id="animated-footer" class="bg-[#201108] text-gray-300 py-12 md:py-20 overflow-hidden">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-8">
+                
+                <!-- Brand Info Column -->
+                <div class="animate-item" style="--delay: 0.1s;">
+                    <h3 class="text-xl font-bold text-amber-500 mb-4 tracking-wider">EMPEROR MASALA</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Crafting authentic, aromatic spice blends that bring the taste of tradition to your kitchen. Experience the richness of flavors that have been cherished for generations.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" aria-label="Facebook" class="text-gray-400 hover:text-amber-500 transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="text-gray-400 hover:text-amber-500 transition-colors duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" aria-label="Twitter" class="text-gray-400 hover:text-amber-500 transition-colors duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                         <a href="#" aria-label="Pinterest" class="text-gray-400 hover:text-amber-500 transition-colors duration-300">
+                            <i class="fab fa-pinterest text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links Column -->
+                <div class="animate-item" style="--delay: 0.2s;">
+                    <h4 class="text-lg font-semibold text-white mb-4 tracking-wide">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-amber-500 hover:pl-2 transition-all duration-300">Home</a></li>
+                        <li><a href="#" class="hover:text-amber-500 hover:pl-2 transition-all duration-300">Our Spices</a></li>
+                        <li><a href="#" class="hover:text-amber-500 hover:pl-2 transition-all duration-300">Recipes</a></li>
+                        <li><a href="#" class="hover:text-amber-500 hover:pl-2 transition-all duration-300">About Us</a></li>
+                        <li><a href="#" class="hover:text-amber-500 hover:pl-2 transition-all duration-300">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Help Column -->
+                <div class="animate-item" style="--delay: 0.3s;">
+                    <h4 class="text-lg font-semibold text-white mb-4 tracking-wide">Get Help</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-amber-500 hover:pl-2 transition-all duration-300">FAQs</a></li>
+                        <li><a href="#" class="hover:text-amber-500 hover:pl-2 transition-all duration-300">Shipping</a></li>
+                        <li><a href="#" class="hover:text-amber-500 hover:pl-2 transition-all duration-300">Returns</a></li>
+                        <li><a href="#" class="hover:text-amber-500 hover:pl-2 transition-all duration-300">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Column -->
+                <div class="animate-item" style="--delay: 0.4s;">
+                    <h4 class="text-lg font-semibold text-white mb-4 tracking-wide">Join Our Spice Club</h4>
+                    <p class="text-gray-400 text-sm mb-4">Get exclusive recipes, offers, and a dash of inspiration delivered to your inbox.</p>
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2">
+                        <label for="email-address" class="sr-only">Email address</label>
+                        <input type="email" id="email-address" required class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 text-white placeholder-gray-500" placeholder="Enter your email">
+                        <button type="submit" class="bg-amber-600 text-white font-semibold px-5 py-2 rounded-md hover:bg-amber-500 transition-all duration-300 transform hover:scale-105">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div id="success-message" class="text-green-400 text-sm mt-2 hidden">Thank you for subscribing!</div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="mt-12 pt-8 border-t border-gray-800 text-center animate-item" style="--delay: 0.5s;">
+                <p class="text-sm text-gray-500">&copy; <span id="current-year"></span> Emperor Masala. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+  <script>
+
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+            // Set current year in the footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Animation on scroll logic
+            const footer = document.getElementById('animated-footer');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        footer.classList.add('footer-animate');
+                        // We can unobserve after the animation is triggered to save resources
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the footer is visible
+            });
+
+            if(footer) {
+               observer.observe(footer);
+            }
+
+            // Newsletter form submission handling
+            const newsletterForm = document.getElementById('newsletter-form');
+            const successMessage = document.getElementById('success-message');
+
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent actual form submission
+                
+                // You would typically send the data to a server here
+                
+                // Show success message
+                successMessage.classList.remove('hidden');
+                newsletterForm.reset();
+
+                // Hide the message after a few seconds
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 4000);
+            });
+        });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const carouselWrapper = document.getElementById('carousel-wrapper');
+      const slides = document.querySelectorAll('.carousel-slide');
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+      const slideInterval = 3000; // 3 seconds
+
+      // Function to show a specific slide
+      function showSlide(index) {
+        // Calculate the translation value
+        const newTransform = -index * 100;
+        carouselWrapper.style.transform = `translateX(${newTransform}%)`;
+      }
+
+      // Function to go to the next slide
+      function nextSlide() {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        showSlide(currentIndex);
+      }
+
+      // Start the automatic slide transition
+      setInterval(nextSlide, slideInterval);
+
+      // Initialize the carousel
+      showSlide(currentIndex);
+    });
+
+
+
+
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const hamburgerButton = document.getElementById('hamburger-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileCatalogButton = document.getElementById('mobile-catalog-button');
+      const mobileDropdown = document.getElementById('mobile-dropdown');
+      const mobileArrow = document.getElementById('mobile-arrow');
+
+      const desktopCatalogButton = document.getElementById('desktop-catalog-button');
+      const desktopDropdownContent = document.getElementById('desktop-dropdown-content');
+      const desktopArrow = document.getElementById('desktop-arrow');
+
+      // Toggle mobile menu visibility
+      hamburgerButton.addEventListener('click', () => {
+        hamburgerButton.classList.toggle('active');
+        if (mobileMenu.classList.contains('-translate-y-[150%]')) {
+          mobileMenu.classList.remove('-translate-y-[150%]');
+          mobileMenu.classList.add('translate-y-0');
+        } else {
+          mobileMenu.classList.remove('translate-y-0');
+          mobileMenu.classList.add('-translate-y-[150%]');
+          // Also hide dropdown if it's open
+          mobileDropdown.classList.add('hidden');
+          mobileArrow.classList.remove('rotate-180');
+        }
+      });
+
+      // Toggle mobile dropdown visibility
+      mobileCatalogButton.addEventListener('click', (e) => {
+        e.preventDefault(); // Prevent default button behavior
+        mobileDropdown.classList.toggle('hidden');
+        mobileArrow.classList.toggle('rotate-180');
+      });
+
+      // --- Desktop Dropdown Logic ---
+
+      // Toggle desktop dropdown visibility on button click
+      desktopCatalogButton.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent click from bubbling up to the window
+        toggleDesktopDropdown();
+      });
+
+      // Function to open/close the desktop dropdown
+      function toggleDesktopDropdown(forceClose = false) {
+        const isOpen = desktopDropdownContent.classList.contains('visible');
+
+        if (isOpen || forceClose) {
+          desktopDropdownContent.classList.remove('opacity-100', 'visible', 'scale-100');
+          desktopDropdownContent.classList.add('opacity-0', 'invisible', 'scale-95');
+          desktopArrow.classList.remove('rotate-180');
+        } else {
+          desktopDropdownContent.classList.remove('opacity-0', 'invisible', 'scale-95');
+          desktopDropdownContent.classList.add('opacity-100', 'visible', 'scale-100');
+          desktopArrow.classList.add('rotate-180');
+        }
+      }
+
+      // Close desktop dropdown when clicking anywhere else on the page
+      window.addEventListener('click', () => {
+        if (desktopDropdownContent.classList.contains('visible')) {
+          toggleDesktopDropdown(true); // Force close
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
